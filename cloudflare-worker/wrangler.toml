@@ -1,4 +1,4 @@
-name = "chinese-words-stats"
+name = "chinesewords"
 main = "worker.js"
 compatibility_date = "2025-01-01"
 
