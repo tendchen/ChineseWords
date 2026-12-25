@@ -92,9 +92,9 @@ class UsageStatsRepository(context: Context) {
         val merged = fallback.copy(
             todayDate = today,
             webToday = if (sameDay) remote.optInt("webToday", fallback.webToday) else 0,
-            webTotal = maxOf(remote.optInt("webTotal", 0), fallback.webTotal),
-            mobileToday = if (sameDay) maxOf(remote.optInt("mobileToday", 0), fallback.mobileToday) else fallback.mobileToday,
-            mobileTotal = maxOf(remote.optInt("mobileTotal", 0), fallback.mobileTotal),
+            webTotal = remote.optInt("webTotal", fallback.webTotal),
+            mobileToday = if (sameDay) remote.optInt("mobileToday", fallback.mobileToday) else 0,
+            mobileTotal = remote.optInt("mobileTotal", fallback.mobileTotal),
             isSyncedWithServer = true
         )
         saveAndEmit(merged)
@@ -112,8 +112,8 @@ class UsageStatsRepository(context: Context) {
             val url = URL("$cleaned$path")
             conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = method
-                connectTimeout = 2500
-                readTimeout = 2500
+                connectTimeout = 5000
+                readTimeout = 5000
                 setRequestProperty("Accept", "application/json")
                 if (method == "POST") {
                     doOutput = true
@@ -149,13 +149,24 @@ class UsageStatsRepository(context: Context) {
         val today = currentDateKey()
         val savedDate = prefs.getString(KEY_DATE, today) ?: today
         val sameDay = savedDate == today
+        val savedUrl = prefs.getString(KEY_SYNC_URL, null)?.trim().orEmpty()
+        val resolvedUrl = if (
+            savedUrl.isBlank() ||
+            savedUrl.startsWith("http://192.168.") ||
+            savedUrl.startsWith("http://127.") ||
+            savedUrl.startsWith("http://10.")
+        ) {
+            DEFAULT_SYNC_URL
+        } else {
+            savedUrl
+        }
         return UsageStatsSnapshot(
             todayDate = today,
             webToday = if (sameDay) prefs.getInt(KEY_WEB_TODAY, 0) else 0,
             webTotal = prefs.getInt(KEY_WEB_TOTAL, 0),
             mobileToday = if (sameDay) prefs.getInt(KEY_MOBILE_TODAY, 0) else 0,
             mobileTotal = prefs.getInt(KEY_MOBILE_TOTAL, 0),
-            syncServerUrl = prefs.getString(KEY_SYNC_URL, DEFAULT_SYNC_URL) ?: DEFAULT_SYNC_URL,
+            syncServerUrl = resolvedUrl,
             isSyncedWithServer = false
         )
     }
@@ -173,8 +184,8 @@ class UsageStatsRepository(context: Context) {
     }
 
     companion object {
-        // 部署 Cloudflare Worker 後，可將此處或 App 內 ⓘ 設定改為你的 https://xxx.workers.dev 網址
-        const val DEFAULT_SYNC_URL = ""
+        // Cloudflare Workers 雲端跨平台計數 API
+        const val DEFAULT_SYNC_URL = "https://chinesewords.tend-chen.workers.dev"
         private const val PREFS_NAME = "chinese_words_usage_stats_v1"
         private const val KEY_DATE = "today_date"
         private const val KEY_WEB_TODAY = "web_today"
