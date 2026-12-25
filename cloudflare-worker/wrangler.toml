@@ -1,0 +1,7 @@
+name = "chinese-words-stats"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "STATS_KV"
+id = "0fb2ab94c3b0476cb21cbe0a2db1418e"

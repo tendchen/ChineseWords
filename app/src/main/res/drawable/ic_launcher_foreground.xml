@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft shadow behind the calligraphy tile -->
+    <path
+        android:fillColor="#2A002A22"
+        android:pathData="M34,29 L76,29 C80.4,29 84,32.6 84,37 L84,79 C84,83.4 80.4,87 76,87 L34,87 C29.6,87 26,83.4 26,79 L26,37 C26,32.6 29.6,29 34,29 Z" />
+
+    <!-- Warm cream calligraphy practice square (田字格) -->
+    <path
+        android:fillColor="#FFFFFBF0"
+        android:pathData="M33,26 L75,26 C79.4,26 83,29.6 83,34 L83,76 C83,80.4 79.4,84 75,84 L33,84 C28.6,84 25,80.4 25,76 L25,34 C25,29.6 28.6,26 33,26 Z" />
+
+    <!-- Inner calligraphy border -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M33,29.5 L75,29.5 C77.5,29.5 79.5,31.5 79.5,34 L79.5,76 C79.5,78.5 77.5,80.5 75,80.5 L33,80.5 C30.5,80.5 28.5,78.5 28.5,76 L28.5,34 C28.5,31.5 30.5,29.5 33,29.5 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#FFE4C5B4" />
+
+    <!-- Tianzige crosshair guide lines -->
+    <path
+        android:pathData="M54,30 L54,80 M29,55 L79,55"
+        android:strokeWidth="1.0"
+        android:strokeColor="#FFF0D6C8" />
+
+    <!-- Bold Chinese character「字」 -->
+    <!-- Top dot -->
+    <path
+        android:pathData="M54,33.5 L54,38"
+        android:strokeWidth="4.4"
+        android:strokeColor="#FF1B2E2A"
+        android:strokeLineCap="round" />
+    <!-- Roof left drop -->
+    <path
+        android:pathData="M38.5,40.5 L36.5,45.5"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FF1B2E2A"
+        android:strokeLineCap="round" />
+    <!-- Roof horizontal + right hook -->
+    <path
+        android:pathData="M38.5,40.5 L69.5,40.5 L67.5,45.5"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FF1B2E2A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Child top horizontal + diagonal -->
+    <path
+        android:pathData="M44,49 L63.5,49 L54,56"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FF1B2E2A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Child vertical stem + hook -->
+    <path
+        android:pathData="M54,56 C55.2,63 54.5,69.5 53,73.5 L47.5,71.2"
+        android:strokeWidth="4.4"
+        android:strokeColor="#FF1B2E2A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Child cross bar -->
+    <path
+        android:pathData="M37,62 L71,62"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FF1B2E2A"
+        android:strokeLineCap="round" />
+
+    <!-- Traditional red calligraphy seal stamp in bottom-right -->
+    <path
+        android:fillColor="#FFD9385A"
+        android:pathData="M68,69 L75,69 C76.1,69 77,69.9 77,71 L77,76 C77,77.1 76.1,78 75,78 L68,78 C66.9,78 66,77.1 66,76 L66,71 C66,69.9 66.9,69 68,69 Z" />
+
+    <!-- Golden learning sparkle star in top-right -->
+    <path
+        android:fillColor="#FFFFC933"
+        android:pathData="M80,19 L82.2,24.8 L88,27 L82.2,29.2 L80,35 L77.8,29.2 L72,27 L77.8,24.8 Z" />
+</vector>

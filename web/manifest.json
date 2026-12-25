@@ -1,0 +1,18 @@
+{
+  "name": "國字小達人",
+  "short_name": "國字小達人",
+  "description": "國小 1~6 年級課本生字、語音朗讀、字音字形字義測驗、小遊戲與國高中先修題庫",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF8E8",
+  "theme_color": "#0E8F78",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

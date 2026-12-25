@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A7865"/>
+      <stop offset="55%" stop-color="#0E8F78"/>
+      <stop offset="100%" stop-color="#17AE92"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#063F35" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="90" cy="95" r="110" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="430" cy="400" r="130" fill="#FFE082" fill-opacity="0.14"/>
+
+  <!-- Cream Tianzige Tile -->
+  <g filter="url(#shadow)">
+    <rect x="96" y="96" width="320" height="320" rx="64" fill="#FFFBF0" stroke="#E7C7AE" stroke-width="10"/>
+    <line x1="256" y1="120" x2="256" y2="392" stroke="#EBCCB9" stroke-width="5" stroke-dasharray="14 12"/>
+    <line x1="120" y1="256" x2="392" y2="256" stroke="#EBCCB9" stroke-width="5" stroke-dasharray="14 12"/>
+  </g>
+
+  <!-- Main Character 字 + Zhuyin ㄗˋ -->
+  <text x="234" y="318" text-anchor="middle" font-size="188" font-weight="900" fill="#1A2E2A" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">字</text>
+  <text x="352" y="236" text-anchor="middle" font-size="44" font-weight="900" fill="#D93D4C" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">ㄗ</text>
+  <text x="352" y="286" text-anchor="middle" font-size="48" font-weight="900" fill="#D93D4C" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">ˋ</text>
+
+  <!-- Red Seal -->
+  <rect x="122" y="346" width="76" height="40" rx="10" fill="#D93D4C"/>
+  <text x="160" y="374" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">達人</text>
+
+  <!-- Golden Star -->
+  <circle cx="404" cy="112" r="36" fill="#F5B400" stroke="#FFFBF0" stroke-width="6"/>
+  <path d="M404 90 L410 105 L426 106 L414 116 L418 132 L404 123 L390 132 L394 116 L382 106 L398 105 Z" fill="#FFFFFF"/>
+</svg>
