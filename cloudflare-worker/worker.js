@@ -7,9 +7,8 @@
  *   POST /api/stats/hit?platform=mobile -> 手機版（Android App）開啟次數 +1
  *
  * Cloudflare Dashboard 設定提醒：
- *   1. 建立一個 KV Namespace（例如取名 CHINESE_WORDS_STATS）
- *   2. 在 Worker 的「Settings → Bindings」新增 KV Namespace 繫結：
- *      Variable name 必須填寫：STATS_KV
+ *   1. 建立一個 KV Namespace（CHINESE_WORDS_STATS）
+ *   2. 已於 cloudflare-worker/wrangler.toml 預先設定 STATS_KV 繫結，可透過 GitHub 自動部署
  */
 
 const STATS_KEY = "usage_stats_v1";
